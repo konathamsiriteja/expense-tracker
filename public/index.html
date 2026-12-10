@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <h1>Expense Tracker</h1>
+      <div class="total-block" aria-live="polite">
+        <span class="total-label">Total spent</span>
+        <span class="total-value" data-testid="total-amount">0.00</span>
+        <span class="total-count" data-testid="expense-count">0 expenses</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap layout">
+    <section class="panel form-panel" aria-labelledby="form-title">
+      <h2 id="form-title" data-testid="form-title">Add an expense</h2>
+      <form id="expense-form" novalidate data-testid="expense-form">
+        <div class="field">
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" data-testid="input-amount" />
+          <p class="field-error" data-error-for="amount" data-testid="error-amount" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" data-testid="input-date" />
+          <p class="field-error" data-error-for="date" data-testid="error-date" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category" data-testid="input-category">
+            <option value="">Choose a category</option>
+          </select>
+          <p class="field-error" data-error-for="category" data-testid="error-category" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="description">Description <span class="optional">(optional)</span></label>
+          <input id="description" name="description" type="text" maxlength="200" placeholder="What was it for?" data-testid="input-description" />
+          <p class="field-error" data-error-for="description" data-testid="error-description" hidden></p>
+        </div>
+
+        <p class="form-message" role="alert" data-testid="form-message" hidden></p>
+
+        <div class="actions">
+          <button type="submit" class="btn primary" data-testid="btn-submit">Add expense</button>
+          <button type="button" class="btn ghost" data-testid="btn-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel list-panel" aria-labelledby="list-title">
+      <h2 id="list-title">Expenses</h2>
+      <p class="empty" data-testid="empty-state" hidden>No expenses yet. Add your first one using the form.</p>
+      <div class="table-scroll">
+        <table data-testid="expense-table">
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Category</th>
+              <th scope="col">Description</th>
+              <th scope="col" class="num">Amount</th>
+              <th scope="col"><span class="visually-hidden">Actions</span></th>
+            </tr>
+          </thead>
+          <tbody id="expense-rows"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" role="status" data-testid="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
