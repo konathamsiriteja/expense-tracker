@@ -30,14 +30,19 @@ The database file is created automatically at `server/db/expenses.sqlite` from `
 
 ## Run the automated tests
 
+Unit tests (fast, Node's built-in test runner, no extra install):
+
+```bash
+npm run test:unit
+```
+
+End-to-end and API tests with Playwright:
+
 ```bash
 npm run test:install   # one-time: downloads Chromium for Playwright
 npm test               # starts its own server on port 3100 with a throwaway database
 npm run test:report    # open the HTML report
 ```
-
-Reports are written to `tests/reports/html/` and `tests/reports/junit.xml`.
-Gherkin test cases live in `tests/features/expenses.feature`; every `@TC-xxx` tag matches a test title in `tests/e2e/`.
 
 ## API
 
